@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- INVOICE FORM VIEW -->
+    <record id="view_alfa_invoice_form" model="ir.ui.view">
+        <field name="name">alfa.invoice.form</field>
+        <field name="model">alfa.invoice</field>
+        <field name="arch" type="xml">
+            <form string="Invoice">
+                <header>
+                    <button name="action_send" string="Send"
+                            type="object" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_set_unpaid" string="Set Unpaid"
+                            type="object" class="btn-warning"
+                            invisible="state != 'sent'"/>
+                    <button name="action_set_paid" string="Set Paid"
+                            type="object" class="btn-success"
+                            invisible="state not in ['unpaid', 'partial']"/>
+                    <button name="action_cancel" string="Cancel"
+                            type="object" class="btn-danger"
+                            invisible="state in ['paid', 'cancel']"/>
+                    <button name="action_draft" string="Reset Draft"
+                            type="object"
+                            invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,sent,unpaid,partial,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Nomor Invoice"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Referensi">
+                            <field name="job_order_id"/>
+                            <field name="customer_id" readonly="1"/>
+                            <field name="order_id" readonly="1"/>
+                        </group>
+                        <group string="Tanggal">
+                            <field name="tgl_kirim_invoice"/>
+                            <field name="tgl_jatuh_tempo"/>
+                            <field name="tgl_terima_sj"/>
+                            <field name="tgl_kirim_sj"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Nilai">
+                            <field name="nominal"/>
+                            <field name="total_bayar" readonly="1"/>
+                            <field name="sisa_bayar" readonly="1"/>
+                        </group>
+                        <group string="Dokumen">
+                            <field name="file_invoice" filename="file_invoice_filename"/>
+                            <field name="file_invoice_filename" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Riwayat Pembayaran">
+                            <field name="payment_ids">
+                                <list editable="bottom">
+                                    <field name="name" readonly="1"/>
+                                    <field name="tgl_bayar"/>
+                                    <field name="nominal_bayar"/>
+                                    <field name="rekening_tujuan"/>
+                                    <field name="keterangan"/>
+                                    <field name="bukti_bayar" filename="bukti_bayar_filename"/>
+                                    <field name="bukti_bayar_filename" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group string="Keterangan">
+                        <field name="keterangan" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- INVOICE LIST VIEW -->
+    <record id="view_alfa_invoice_list" model="ir.ui.view">
+        <field name="name">alfa.invoice.list</field>
+        <field name="model">alfa.invoice</field>
+        <field name="arch" type="xml">
+            <list string="Invoice"
+                  decoration-success="state == 'paid'"
+                  decoration-warning="state in ['unpaid', 'partial']"
+                  decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="job_order_id"/>
+                <field name="customer_id"/>
+                <field name="nominal"/>
+                <field name="total_bayar"/>
+                <field name="sisa_bayar"/>
+                <field name="tgl_kirim_invoice"/>
+                <field name="tgl_jatuh_tempo"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'paid'"
+                       decoration-warning="state in ['unpaid', 'partial']"
+                       decoration-info="state == 'sent'"
+                       decoration-secondary="state in ['draft', 'cancel']"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- BUKU PIUTANG LIST VIEW (invoice belum lunas) -->
+    <record id="view_alfa_buku_piutang_list" model="ir.ui.view">
+        <field name="name">alfa.invoice.buku.piutang.list</field>
+        <field name="model">alfa.invoice</field>
+        <field name="arch" type="xml">
+            <list string="Buku Piutang"
+                  decoration-danger="state == 'unpaid'"
+                  decoration-warning="state == 'partial'">
+                <field name="name"/>
+                <field name="job_order_id"/>
+                <field name="customer_id"/>
+                <field name="nominal"/>
+                <field name="total_bayar"/>
+                <field name="sisa_bayar"/>
+                <field name="tgl_kirim_invoice"/>
+                <field name="tgl_jatuh_tempo"/>
+                <field name="state" widget="badge"
+                       decoration-danger="state == 'unpaid'"
+                       decoration-warning="state == 'partial'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- INVOICE SEARCH VIEW -->
+    <record id="view_alfa_invoice_search" model="ir.ui.view">
+        <field name="name">alfa.invoice.search</field>
+        <field name="model">alfa.invoice</field>
+        <field name="arch" type="xml">
+            <search string="Cari Invoice">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="job_order_id"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="unpaid" string="Belum Lunas" domain="[('state', 'in', ['unpaid', 'partial'])]"/>
+                <filter name="paid" string="Lunas" domain="[('state', '=', 'paid')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'customer_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- INVOICE ACTION -->
+    <record id="action_alfa_invoice" model="ir.actions.act_window">
+        <field name="name">Invoice</field>
+        <field name="res_model">alfa.invoice</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_alfa_invoice_search"/>
+    </record>
+
+    <!-- BUKU PIUTANG ACTION (hanya yang belum lunas) -->
+    <record id="action_alfa_buku_piutang" model="ir.actions.act_window">
+        <field name="name">Buku Piutang</field>
+        <field name="res_model">alfa.invoice</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', 'not in', ['paid', 'cancel'])]</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_alfa_buku_piutang_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_alfa_invoice_form')})]"/>
+        <field name="search_view_id" ref="view_alfa_invoice_search"/>
+    </record>
+
+</odoo>

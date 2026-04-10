@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- PAYMENT FORM VIEW -->
+    <record id="view_alfa_payment_form" model="ir.ui.view">
+        <field name="name">alfa.payment.form</field>
+        <field name="model">alfa.payment</field>
+        <field name="arch" type="xml">
+            <form string="Pembayaran">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Referensi"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Referensi">
+                            <field name="invoice_id"/>
+                            <field name="customer_id" readonly="1"/>
+                            <field name="job_order_id" readonly="1"/>
+                        </group>
+                        <group string="Pembayaran">
+                            <field name="tgl_bayar"/>
+                            <field name="nominal_bayar"/>
+                            <field name="rekening_tujuan"/>
+                        </group>
+                    </group>
+                    <group string="Bukti Bayar">
+                        <field name="bukti_bayar" filename="bukti_bayar_filename"/>
+                        <field name="bukti_bayar_filename" invisible="1"/>
+                    </group>
+                    <group string="Keterangan">
+                        <field name="keterangan" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- PAYMENT LIST VIEW -->
+    <record id="view_alfa_payment_list" model="ir.ui.view">
+        <field name="name">alfa.payment.list</field>
+        <field name="model">alfa.payment</field>
+        <field name="arch" type="xml">
+            <list string="Pembayaran">
+                <field name="name"/>
+                <field name="invoice_id"/>
+                <field name="customer_id"/>
+                <field name="tgl_bayar"/>
+                <field name="nominal_bayar"/>
+                <field name="rekening_tujuan"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- PAYMENT SEARCH VIEW -->
+    <record id="view_alfa_payment_search" model="ir.ui.view">
+        <field name="name">alfa.payment.search</field>
+        <field name="model">alfa.payment</field>
+        <field name="arch" type="xml">
+            <search string="Cari Pembayaran">
+                <field name="name"/>
+                <field name="invoice_id"/>
+                <field name="customer_id"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'customer_id'}"/>
+                    <filter name="group_invoice" string="Invoice" context="{'group_by': 'invoice_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- PAYMENT ACTION -->
+    <record id="action_alfa_payment" model="ir.actions.act_window">
+        <field name="name">Pembayaran</field>
+        <field name="res_model">alfa.payment</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_alfa_payment_search"/>
+    </record>
+
+</odoo>

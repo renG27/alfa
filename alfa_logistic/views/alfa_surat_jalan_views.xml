@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- SURAT JALAN FORM VIEW -->
+    <record id="view_alfa_surat_jalan_form" model="ir.ui.view">
+        <field name="name">alfa.surat.jalan.form</field>
+        <field name="model">alfa.surat.jalan</field>
+        <field name="arch" type="xml">
+            <form string="Surat Jalan">
+                <header>
+                    <button name="action_set_jalan" string="Berangkat"
+                            type="object" class="btn-primary"
+                            invisible="status != 'draft'"/>
+                    <button name="action_set_sampai" string="Sudah Sampai"
+                            type="object" class="btn-success"
+                            invisible="status != 'jalan'"/>
+                    <button name="action_set_kembali" string="Kembali"
+                            type="object"
+                            invisible="status != 'sampai'"/>
+                    <button name="action_draft" string="Reset Draft"
+                            type="object"
+                            invisible="status != 'jalan'"/>
+                    <field name="status" widget="statusbar"
+                           statusbar_visible="draft,jalan,sampai,kembali"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Nomor Surat Jalan"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Referensi">
+                            <field name="job_order_id"/>
+                            <field name="customer_id" readonly="1"/>
+                            <field name="order_id" readonly="1"/>
+                        </group>
+                        <group string="Armada">
+                            <field name="jenis_trucking_id" readonly="1"/>
+                            <field name="driver_name"/>
+                            <field name="nopol"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Rute">
+                            <field name="lokasi_muat_id" readonly="1"/>
+                            <field name="lokasi_tujuan_id" readonly="1"/>
+                            <field name="jenis_barang" readonly="1"/>
+                        </group>
+                        <group string="Jadwal">
+                            <field name="tgl_berangkat"/>
+                            <field name="tgl_tiba"/>
+                        </group>
+                    </group>
+                    <group string="Dokumen">
+                        <field name="file_sj" filename="file_sj_filename"/>
+                        <field name="file_sj_filename" invisible="1"/>
+                    </group>
+                    <group string="Keterangan">
+                        <field name="keterangan" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- SURAT JALAN LIST VIEW -->
+    <record id="view_alfa_surat_jalan_list" model="ir.ui.view">
+        <field name="name">alfa.surat.jalan.list</field>
+        <field name="model">alfa.surat.jalan</field>
+        <field name="arch" type="xml">
+            <list string="Surat Jalan"
+                  decoration-success="status == 'kembali'"
+                  decoration-info="status == 'sampai'"
+                  decoration-warning="status == 'jalan'"
+                  decoration-muted="status == 'draft'">
+                <field name="name"/>
+                <field name="job_order_id"/>
+                <field name="customer_id"/>
+                <field name="driver_name"/>
+                <field name="nopol"/>
+                <field name="lokasi_muat_id"/>
+                <field name="lokasi_tujuan_id"/>
+                <field name="tgl_berangkat"/>
+                <field name="tgl_tiba"/>
+                <field name="status" widget="badge"
+                       decoration-success="status == 'kembali'"
+                       decoration-info="status == 'sampai'"
+                       decoration-warning="status == 'jalan'"
+                       decoration-secondary="status == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- SURAT JALAN SEARCH VIEW -->
+    <record id="view_alfa_surat_jalan_search" model="ir.ui.view">
+        <field name="name">alfa.surat.jalan.search</field>
+        <field name="model">alfa.surat.jalan</field>
+        <field name="arch" type="xml">
+            <search string="Cari Surat Jalan">
+                <field name="name"/>
+                <field name="job_order_id"/>
+                <field name="customer_id"/>
+                <field name="driver_name"/>
+                <field name="nopol"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('status', '=', 'draft')]"/>
+                <filter name="jalan" string="Dalam Perjalanan" domain="[('status', '=', 'jalan')]"/>
+                <filter name="sampai" string="Sudah Sampai" domain="[('status', '=', 'sampai')]"/>
+                <filter name="kembali" string="Kembali" domain="[('status', '=', 'kembali')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'customer_id'}"/>
+                    <filter name="group_job_order" string="Job Order" context="{'group_by': 'job_order_id'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- SURAT JALAN ACTION -->
+    <record id="action_alfa_surat_jalan" model="ir.actions.act_window">
+        <field name="name">Surat Jalan</field>
+        <field name="res_model">alfa.surat.jalan</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_alfa_surat_jalan_search"/>
+    </record>
+
+</odoo>

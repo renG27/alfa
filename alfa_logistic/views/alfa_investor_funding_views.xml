@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- INVESTOR FUNDING FORM VIEW -->
+    <record id="view_alfa_investor_funding_form" model="ir.ui.view">
+        <field name="name">alfa.investor.funding.form</field>
+        <field name="model">alfa.investor.funding</field>
+        <field name="arch" type="xml">
+            <form string="Investor Funding">
+                <header>
+                    <button name="action_confirm" string="Confirm"
+                            type="object" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_returned" string="Returned"
+                            type="object" class="btn-success"
+                            invisible="state != 'confirmed'"/>
+                    <button name="action_draft" string="Reset Draft"
+                            type="object"
+                            invisible="state != 'confirmed'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,returned"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Referensi"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Informasi Utama">
+                            <field name="order_id"/>
+                            <field name="customer_id" readonly="1"/>
+                            <field name="investor_id"/>
+                            <field name="nominal"/>
+                        </group>
+                        <group string="Tanggal">
+                            <field name="tgl_transfer"/>
+                            <field name="tgl_jatuh_tempo"/>
+                            <field name="rekening_pemasukan"/>
+                        </group>
+                    </group>
+                    <group string="Bukti Transfer">
+                        <field name="bukti_transfer" filename="bukti_transfer_filename"/>
+                        <field name="bukti_transfer_filename" invisible="1"/>
+                    </group>
+                    <group string="Keterangan">
+                        <field name="keterangan" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- INVESTOR FUNDING LIST VIEW -->
+    <record id="view_alfa_investor_funding_list" model="ir.ui.view">
+        <field name="name">alfa.investor.funding.list</field>
+        <field name="model">alfa.investor.funding</field>
+        <field name="arch" type="xml">
+            <list string="Investor Funding"
+                  decoration-success="state == 'returned'"
+                  decoration-info="state == 'confirmed'"
+                  decoration-warning="state == 'draft'">
+                <field name="name"/>
+                <field name="order_id"/>
+                <field name="customer_id"/>
+                <field name="investor_id"/>
+                <field name="nominal"/>
+                <field name="tgl_transfer"/>
+                <field name="tgl_jatuh_tempo"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'returned'"
+                       decoration-info="state == 'confirmed'"
+                       decoration-warning="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- INVESTOR FUNDING SEARCH VIEW -->
+    <record id="view_alfa_investor_funding_search" model="ir.ui.view">
+        <field name="name">alfa.investor.funding.search</field>
+        <field name="model">alfa.investor.funding</field>
+        <field name="arch" type="xml">
+            <search string="Cari Investor Funding">
+                <field name="name"/>
+                <field name="order_id"/>
+                <field name="investor_id"/>
+                <field name="customer_id"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="returned" string="Returned" domain="[('state', '=', 'returned')]"/>
+                <filter name="jatuh_tempo" string="Jatuh Tempo Bulan Ini"
+                        domain="[('tgl_jatuh_tempo', '&gt;=', (context_today()).strftime('%Y-%m-01')),
+                                 ('tgl_jatuh_tempo', '&lt;=', (context_today()).strftime('%Y-%m-28'))]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_investor" string="Investor" context="{'group_by': 'investor_id'}"/>
+                    <filter name="group_order" string="Order" context="{'group_by': 'order_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- INVESTOR FUNDING ACTION -->
+    <record id="action_alfa_investor_funding" model="ir.actions.act_window">
+        <field name="name">Investor Funding</field>
+        <field name="res_model">alfa.investor.funding</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_alfa_investor_funding_search"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Customer Sequence -->
+    <record id="seq_alfa_customer" model="ir.sequence">
+        <field name="name">Alfa Customer</field>
+        <field name="code">alfa.customer</field>
+        <field name="prefix">CUST-</field>
+        <field name="padding">3</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <!-- Investor Sequence -->
+    <record id="seq_alfa_investor" model="ir.sequence">
+        <field name="name">Alfa Investor</field>
+        <field name="code">alfa.investor</field>
+        <field name="prefix">INV-</field>
+        <field name="padding">3</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <!-- Order Kontrak Sequence -->
+    <record id="seq_alfa_order_kontrak" model="ir.sequence">
+        <field name="name">Alfa Order Kontrak</field>
+        <field name="code">alfa.order.kontrak</field>
+        <field name="prefix">KONTRAK/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="use_date_range" eval="True"/>
+    </record>
+
+    <!-- Order PO Sequence -->
+    <record id="seq_alfa_order_po" model="ir.sequence">
+        <field name="name">Alfa Order PO</field>
+        <field name="code">alfa.order.po</field>
+        <field name="prefix">PO/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="use_date_range" eval="True"/>
+    </record>
+
+    <!-- Investor Funding Sequence -->
+    <record id="seq_alfa_investor_funding" model="ir.sequence">
+        <field name="name">Alfa Investor Funding</field>
+        <field name="code">alfa.investor.funding</field>
+        <field name="prefix">FUND/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="use_date_range" eval="True"/>
+    </record>
+
+    <!-- Payment Sequence -->
+    <record id="seq_alfa_payment" model="ir.sequence">
+        <field name="name">Alfa Payment</field>
+        <field name="code">alfa.payment</field>
+        <field name="prefix">PAY/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="use_date_range" eval="True"/>
+    </record>
+
+    <!-- Voucher Biaya Sequence -->
+    <record id="seq_alfa_voucher_biaya" model="ir.sequence">
+        <field name="name">Alfa Voucher Biaya</field>
+        <field name="code">alfa.voucher.biaya</field>
+        <field name="prefix">VCH/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="use_date_range" eval="True"/>
+    </record>
+
+</odoo>

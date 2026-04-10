@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- INVESTOR FORM VIEW -->
+    <record id="view_alfa_investor_form" model="ir.ui.view">
+        <field name="name">alfa.investor.form</field>
+        <field name="model">alfa.investor</field>
+        <field name="arch" type="xml">
+            <form string="Investor">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_fundings"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-money">
+                            <field name="funding_count" widget="statinfo" string="Fundings"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Nama Investor"/>
+                        <h1>
+                            <field name="name" placeholder="Nama Investor..."/>
+                        </h1>
+                        <label for="code" string="Kode"/>
+                        <h2>
+                            <field name="code" readonly="1"/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group string="Informasi Umum">
+                            <field name="user_id"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                        <group string="Rekening Bank">
+                            <field name="nama_bank"/>
+                            <field name="rekening"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- INVESTOR LIST VIEW -->
+    <record id="view_alfa_investor_list" model="ir.ui.view">
+        <field name="name">alfa.investor.list</field>
+        <field name="model">alfa.investor</field>
+        <field name="arch" type="xml">
+            <list string="Investor">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="nama_bank"/>
+                <field name="rekening"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- INVESTOR SEARCH VIEW -->
+    <record id="view_alfa_investor_search" model="ir.ui.view">
+        <field name="name">alfa.investor.search</field>
+        <field name="model">alfa.investor</field>
+        <field name="arch" type="xml">
+            <search string="Cari Investor">
+                <field name="name" string="Nama / Kode" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <field name="user_id"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- INVESTOR ACTION -->
+    <record id="action_alfa_investor" model="ir.actions.act_window">
+        <field name="name">Investor</field>
+        <field name="res_model">alfa.investor</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_alfa_investor_search"/>
+    </record>
+
+</odoo>

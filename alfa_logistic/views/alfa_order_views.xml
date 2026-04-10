@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ORDER FORM VIEW -->
+    <record id="view_alfa_order_form" model="ir.ui.view">
+        <field name="name">alfa.order.form</field>
+        <field name="model">alfa.order</field>
+        <field name="arch" type="xml">
+            <form string="Order">
+                <header>
+                    <button name="action_set_running" string="Set Running"
+                            type="object" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_set_done" string="Set Done"
+                            type="object" class="btn-success"
+                            invisible="state != 'running'"/>
+                    <button name="action_set_cancel" string="Cancel"
+                            type="object" class="btn-danger"
+                            invisible="state in ['done', 'cancel']"/>
+                    <button name="action_set_draft" string="Reset Draft"
+                            type="object"
+                            invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,running,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_job_orders"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-truck">
+                            <field name="job_order_count" widget="statinfo" string="Job Orders"/>
+                        </button>
+                        <button name="action_view_fundings"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-money">
+                            <field name="funding_count" widget="statinfo" string="Fundings"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Nomor"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Informasi Order">
+                            <field name="order_type" readonly="state != 'draft'"/>
+                            <field name="customer_id" readonly="state != 'draft'"/>
+                            <field name="date_order"/>
+                            <field name="nilai_kontrak"/>
+                        </group>
+                        <group string="Periode (Kontrak)">
+                            <field name="date_start"
+                                   invisible="order_type != 'kontrak'"/>
+                            <field name="date_end"
+                                   invisible="order_type != 'kontrak'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Rute">
+                            <field name="lokasi_muat_id"/>
+                            <field name="lokasi_tujuan_id"/>
+                            <field name="jenis_trucking_id"/>
+                            <field name="jenis_barang"/>
+                        </group>
+                    </group>
+                    <group string="Keterangan">
+                        <field name="keterangan" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ORDER LIST VIEW -->
+    <record id="view_alfa_order_list" model="ir.ui.view">
+        <field name="name">alfa.order.list</field>
+        <field name="model">alfa.order</field>
+        <field name="arch" type="xml">
+            <list string="Order"
+                  decoration-success="state == 'running'"
+                  decoration-muted="state in ['done', 'cancel']"
+                  decoration-warning="state == 'draft'">
+                <field name="name"/>
+                <field name="order_type"/>
+                <field name="customer_id"/>
+                <field name="date_order"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="nilai_kontrak"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'running'"
+                       decoration-warning="state == 'draft'"
+                       decoration-secondary="state in ['done', 'cancel']"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ORDER SEARCH VIEW -->
+    <record id="view_alfa_order_search" model="ir.ui.view">
+        <field name="name">alfa.order.search</field>
+        <field name="model">alfa.order</field>
+        <field name="arch" type="xml">
+            <search string="Cari Order">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="running" string="Running" domain="[('state', '=', 'running')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="kontrak" string="Kontrak" domain="[('order_type', '=', 'kontrak')]"/>
+                <filter name="po" string="PO" domain="[('order_type', '=', 'po')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'customer_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_type" string="Tipe" context="{'group_by': 'order_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ACTION: KONTRAK -->
+    <record id="action_alfa_order_kontrak" model="ir.actions.act_window">
+        <field name="name">Kontrak</field>
+        <field name="res_model">alfa.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('order_type', '=', 'kontrak')]</field>
+        <field name="context">{'default_order_type': 'kontrak'}</field>
+        <field name="search_view_id" ref="view_alfa_order_search"/>
+    </record>
+
+    <!-- ACTION: PURCHASE ORDER -->
+    <record id="action_alfa_order_po" model="ir.actions.act_window">
+        <field name="name">Purchase Order</field>
+        <field name="res_model">alfa.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('order_type', '=', 'po')]</field>
+        <field name="context">{'default_order_type': 'po'}</field>
+        <field name="search_view_id" ref="view_alfa_order_search"/>
+    </record>
+
+</odoo>

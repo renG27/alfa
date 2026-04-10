@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- CUSTOMER FORM VIEW -->
+    <record id="view_alfa_customer_form" model="ir.ui.view">
+        <field name="name">alfa.customer.form</field>
+        <field name="model">alfa.customer</field>
+        <field name="arch" type="xml">
+            <form string="Customer">
+                <header>
+                    <!-- Smart Buttons -->
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_orders"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-file-text-o">
+                            <field name="order_count" widget="statinfo" string="Orders"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Nama Customer"/>
+                        <h1>
+                            <field name="name" placeholder="Nama Customer..."/>
+                        </h1>
+                        <label for="code" string="Kode"/>
+                        <h2>
+                            <field name="code" readonly="1"/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group string="Informasi Umum">
+                            <field name="npwp"/>
+                            <field name="street"/>
+                        </group>
+                        <group string="Kontak">
+                            <field name="contact_person"/>
+                            <field name="email_invoice"/>
+                            <field name="phone_invoice"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- CUSTOMER LIST VIEW -->
+    <record id="view_alfa_customer_list" model="ir.ui.view">
+        <field name="name">alfa.customer.list</field>
+        <field name="model">alfa.customer</field>
+        <field name="arch" type="xml">
+            <list string="Customer" decoration-muted="active == False">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="npwp"/>
+                <field name="contact_person"/>
+                <field name="phone_invoice"/>
+                <field name="email_invoice"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- CUSTOMER SEARCH VIEW -->
+    <record id="view_alfa_customer_search" model="ir.ui.view">
+        <field name="name">alfa.customer.search</field>
+        <field name="model">alfa.customer</field>
+        <field name="arch" type="xml">
+            <search string="Cari Customer">
+                <field name="name" string="Nama / Kode" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <field name="npwp"/>
+                <field name="contact_person"/>
+                <separator/>
+                <filter name="active" string="Aktif" domain="[('active', '=', True)]"/>
+                <filter name="inactive" string="Non-Aktif" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- CUSTOMER ACTION -->
+    <record id="action_alfa_customer" model="ir.actions.act_window">
+        <field name="name">Customer</field>
+        <field name="res_model">alfa.customer</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_alfa_customer_search"/>
+    </record>
+
+</odoo>

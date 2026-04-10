@@ -1,0 +1,82 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+# ========== MASTER DATA ==========
+# Customer
+access_alfa_customer_manager,alfa.customer manager,model_alfa_customer,alfa_logistic.group_manager,1,1,1,1
+access_alfa_customer_marketing,alfa.customer marketing,model_alfa_customer,alfa_logistic.group_marketing,1,1,1,0
+access_alfa_customer_finance,alfa.customer finance,model_alfa_customer,alfa_logistic.group_finance,1,0,0,0
+access_alfa_customer_operation,alfa.customer operation,model_alfa_customer,alfa_logistic.group_operation,1,0,0,0
+access_alfa_customer_investor,alfa.customer investor,model_alfa_customer,alfa_logistic.group_investor,1,0,0,0
+
+# Investor
+access_alfa_investor_manager,alfa.investor manager,model_alfa_investor,alfa_logistic.group_manager,1,1,1,1
+access_alfa_investor_finance,alfa.investor finance,model_alfa_investor,alfa_logistic.group_finance,1,1,1,0
+access_alfa_investor_investor,alfa.investor investor,model_alfa_investor,alfa_logistic.group_investor,1,0,0,0
+
+# Ref Trucking
+access_alfa_ref_trucking_manager,alfa.ref.trucking manager,model_alfa_ref_trucking,alfa_logistic.group_manager,1,1,1,1
+access_alfa_ref_trucking_user,alfa.ref.trucking user,model_alfa_ref_trucking,base.group_user,1,0,0,0
+
+# Ref Biaya
+access_alfa_ref_biaya_manager,alfa.ref.biaya manager,model_alfa_ref_biaya,alfa_logistic.group_manager,1,1,1,1
+access_alfa_ref_biaya_user,alfa.ref.biaya user,model_alfa_ref_biaya,base.group_user,1,0,0,0
+
+# Ref Lokasi
+access_alfa_ref_lokasi_manager,alfa.ref.lokasi manager,model_alfa_ref_lokasi,alfa_logistic.group_manager,1,1,1,1
+access_alfa_ref_lokasi_user,alfa.ref.lokasi user,model_alfa_ref_lokasi,base.group_user,1,0,0,0
+
+# ========== MARKETING ==========
+# Biaya Modal
+access_alfa_biaya_modal_manager,alfa.biaya.modal manager,model_alfa_biaya_modal,alfa_logistic.group_manager,1,1,1,1
+access_alfa_biaya_modal_marketing,alfa.biaya.modal marketing,model_alfa_biaya_modal,alfa_logistic.group_marketing,1,1,1,0
+access_alfa_biaya_modal_finance,alfa.biaya.modal finance,model_alfa_biaya_modal,alfa_logistic.group_finance,1,0,0,0
+
+# Biaya Modal Line
+access_alfa_biaya_modal_line_manager,alfa.biaya.modal.line manager,model_alfa_biaya_modal_line,alfa_logistic.group_manager,1,1,1,1
+access_alfa_biaya_modal_line_marketing,alfa.biaya.modal.line marketing,model_alfa_biaya_modal_line,alfa_logistic.group_marketing,1,1,1,0
+access_alfa_biaya_modal_line_finance,alfa.biaya.modal.line finance,model_alfa_biaya_modal_line,alfa_logistic.group_finance,1,0,0,0
+
+# Order (Kontrak/PO)
+access_alfa_order_manager,alfa.order manager,model_alfa_order,alfa_logistic.group_manager,1,1,1,1
+access_alfa_order_marketing,alfa.order marketing,model_alfa_order,alfa_logistic.group_marketing,1,1,1,0
+access_alfa_order_finance,alfa.order finance,model_alfa_order,alfa_logistic.group_finance,1,1,0,0
+access_alfa_order_operation,alfa.order operation,model_alfa_order,alfa_logistic.group_operation,1,0,0,0
+access_alfa_order_investor,alfa.order investor,model_alfa_order,alfa_logistic.group_investor,1,0,0,0
+
+# Job Order
+access_alfa_job_order_manager,alfa.job.order manager,model_alfa_job_order,alfa_logistic.group_manager,1,1,1,1
+access_alfa_job_order_marketing,alfa.job.order marketing,model_alfa_job_order,alfa_logistic.group_marketing,1,1,1,0
+access_alfa_job_order_finance,alfa.job.order finance,model_alfa_job_order,alfa_logistic.group_finance,1,1,0,0
+access_alfa_job_order_operation,alfa.job.order operation,model_alfa_job_order,alfa_logistic.group_operation,1,1,0,0
+access_alfa_job_order_investor,alfa.job.order investor,model_alfa_job_order,alfa_logistic.group_investor,1,0,0,0
+
+# ========== FINANCE ==========
+# Investor Funding
+access_alfa_investor_funding_manager,alfa.investor.funding manager,model_alfa_investor_funding,alfa_logistic.group_manager,1,1,1,1
+access_alfa_investor_funding_finance,alfa.investor.funding finance,model_alfa_investor_funding,alfa_logistic.group_finance,1,1,1,0
+access_alfa_investor_funding_marketing,alfa.investor.funding marketing,model_alfa_investor_funding,alfa_logistic.group_marketing,1,0,0,0
+access_alfa_investor_funding_investor,alfa.investor.funding investor,model_alfa_investor_funding,alfa_logistic.group_investor,1,0,0,0
+
+# Invoice
+access_alfa_invoice_manager,alfa.invoice manager,model_alfa_invoice,alfa_logistic.group_manager,1,1,1,1
+access_alfa_invoice_finance,alfa.invoice finance,model_alfa_invoice,alfa_logistic.group_finance,1,1,1,0
+access_alfa_invoice_marketing,alfa.invoice marketing,model_alfa_invoice,alfa_logistic.group_marketing,1,0,0,0
+access_alfa_invoice_operation,alfa.invoice operation,model_alfa_invoice,alfa_logistic.group_operation,1,0,0,0
+
+# Payment
+access_alfa_payment_manager,alfa.payment manager,model_alfa_payment,alfa_logistic.group_manager,1,1,1,1
+access_alfa_payment_finance,alfa.payment finance,model_alfa_payment,alfa_logistic.group_finance,1,1,1,0
+
+# ========== OPERATION ==========
+# Voucher Biaya
+access_alfa_voucher_biaya_manager,alfa.voucher.biaya manager,model_alfa_voucher_biaya,alfa_logistic.group_manager,1,1,1,1
+access_alfa_voucher_biaya_operation,alfa.voucher.biaya operation,model_alfa_voucher_biaya,alfa_logistic.group_operation,1,1,1,0
+access_alfa_voucher_biaya_finance,alfa.voucher.biaya finance,model_alfa_voucher_biaya,alfa_logistic.group_finance,1,1,0,0
+access_alfa_voucher_biaya_marketing,alfa.voucher.biaya marketing,model_alfa_voucher_biaya,alfa_logistic.group_marketing,1,0,0,0
+
+# Surat Jalan
+access_alfa_surat_jalan_manager,alfa.surat.jalan manager,model_alfa_surat_jalan,alfa_logistic.group_manager,1,1,1,1
+access_alfa_surat_jalan_operation,alfa.surat.jalan operation,model_alfa_surat_jalan,alfa_logistic.group_operation,1,1,1,0
+access_alfa_surat_jalan_finance,alfa.surat.jalan finance,model_alfa_surat_jalan,alfa_logistic.group_finance,1,1,0,0
+access_alfa_surat_jalan_marketing,alfa.surat.jalan marketing,model_alfa_surat_jalan,alfa_logistic.group_marketing,1,0,0,0
+access_alfa_surat_jalan_investor,alfa.surat.jalan investor,model_alfa_surat_jalan,alfa_logistic.group_investor,1,0,0,0

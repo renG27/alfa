@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- BIAYA MODAL FORM VIEW -->
+    <record id="view_alfa_biaya_modal_form" model="ir.ui.view">
+        <field name="name">alfa.biaya.modal.form</field>
+        <field name="model">alfa.biaya.modal</field>
+        <field name="arch" type="xml">
+            <form string="Biaya Modal">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Nama / Keterangan"/>
+                        <h1>
+                            <field name="name" placeholder="Nama / Keterangan..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Informasi Utama">
+                            <field name="customer_id"/>
+                            <field name="jenis_barang"/>
+                            <field name="jenis_trucking_id"/>
+                            <field name="durasi_hari"/>
+                        </group>
+                        <group string="Lokasi">
+                            <field name="lokasi_muat_id"/>
+                            <field name="lokasi_tujuan_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Detail Biaya">
+                            <field name="detail_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="jenis_biaya_id"/>
+                                    <field name="nilai"/>
+                                    <field name="keterangan"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="total_biaya" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}"
+                                       string="Total Biaya (Rp)"/>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group string="Keterangan Tambahan">
+                        <field name="keterangan" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- BIAYA MODAL LIST VIEW -->
+    <record id="view_alfa_biaya_modal_list" model="ir.ui.view">
+        <field name="name">alfa.biaya.modal.list</field>
+        <field name="model">alfa.biaya.modal</field>
+        <field name="arch" type="xml">
+            <list string="Biaya Modal">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="lokasi_muat_id"/>
+                <field name="lokasi_tujuan_id"/>
+                <field name="jenis_trucking_id"/>
+                <field name="durasi_hari"/>
+                <field name="total_biaya" string="Total Biaya (Rp)"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- BIAYA MODAL SEARCH VIEW -->
+    <record id="view_alfa_biaya_modal_search" model="ir.ui.view">
+        <field name="name">alfa.biaya.modal.search</field>
+        <field name="model">alfa.biaya.modal</field>
+        <field name="arch" type="xml">
+            <search string="Cari Biaya Modal">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="lokasi_muat_id"/>
+                <field name="lokasi_tujuan_id"/>
+                <field name="jenis_trucking_id"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- BIAYA MODAL ACTION -->
+    <record id="action_alfa_biaya_modal" model="ir.actions.act_window">
+        <field name="name">Biaya Modal</field>
+        <field name="res_model">alfa.biaya.modal</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_alfa_biaya_modal_search"/>
+    </record>
+
+</odoo>

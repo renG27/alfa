@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- JOB ORDER FORM VIEW -->
+    <record id="view_alfa_job_order_form" model="ir.ui.view">
+        <field name="name">alfa.job.order.form</field>
+        <field name="model">alfa.job.order</field>
+        <field name="arch" type="xml">
+            <form string="Job Order">
+                <header>
+                    <button name="action_confirm" string="Confirm"
+                            type="object" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_on_progress" string="On Progress"
+                            type="object" class="btn-primary"
+                            invisible="state != 'confirmed'"/>
+                    <button name="action_done" string="Done"
+                            type="object" class="btn-success"
+                            invisible="state != 'on_progress'"/>
+                    <button name="action_cancel" string="Cancel"
+                            type="object" class="btn-danger"
+                            invisible="state in ['done', 'cancel']"/>
+                    <button name="action_draft" string="Reset Draft"
+                            type="object"
+                            invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,on_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_surat_jalan"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-file-text">
+                            <field name="surat_jalan_count" widget="statinfo" string="Surat Jalan"/>
+                        </button>
+                        <button name="action_view_invoices"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-usd">
+                            <field name="invoice_count" widget="statinfo" string="Invoice"/>
+                        </button>
+                        <button name="action_view_vouchers"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-ticket">
+                            <field name="voucher_count" widget="statinfo" string="Voucher Biaya"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Kode Job Order"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Referensi">
+                            <field name="order_id"/>
+                            <field name="customer_id" readonly="1"/>
+                            <field name="order_type" readonly="1"/>
+                        </group>
+                        <group string="Trucking">
+                            <field name="jenis_trucking_id"/>
+                            <field name="jenis_barang"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Lokasi">
+                            <field name="lokasi_muat_id"/>
+                            <field name="lokasi_tujuan_id"/>
+                        </group>
+                        <group string="Jadwal">
+                            <field name="tgl_rencana_muat"/>
+                            <field name="tgl_muat"/>
+                            <field name="durasi"/>
+                            <field name="estimasi_tgl_tujuan"/>
+                        </group>
+                    </group>
+                    <group string="Dokumen">
+                        <field name="surat_jalan_file" filename="surat_jalan_filename"/>
+                        <field name="surat_jalan_filename" invisible="1"/>
+                    </group>
+                    <group string="Keterangan">
+                        <field name="keterangan" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- JOB ORDER LIST VIEW -->
+    <record id="view_alfa_job_order_list" model="ir.ui.view">
+        <field name="name">alfa.job.order.list</field>
+        <field name="model">alfa.job.order</field>
+        <field name="arch" type="xml">
+            <list string="Job Order"
+                  decoration-success="state == 'done'"
+                  decoration-info="state == 'on_progress'"
+                  decoration-warning="state == 'draft'"
+                  decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="order_id"/>
+                <field name="customer_id"/>
+                <field name="tgl_rencana_muat"/>
+                <field name="tgl_muat"/>
+                <field name="lokasi_muat_id"/>
+                <field name="lokasi_tujuan_id"/>
+                <field name="jenis_trucking_id"/>
+                <field name="estimasi_tgl_tujuan"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-info="state == 'on_progress'"
+                       decoration-warning="state in ['draft', 'confirmed']"
+                       decoration-secondary="state == 'cancel'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- JOB ORDER SEARCH VIEW -->
+    <record id="view_alfa_job_order_search" model="ir.ui.view">
+        <field name="name">alfa.job.order.search</field>
+        <field name="model">alfa.job.order</field>
+        <field name="arch" type="xml">
+            <search string="Cari Job Order">
+                <field name="name"/>
+                <field name="order_id"/>
+                <field name="customer_id"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="on_progress" string="On Progress" domain="[('state', '=', 'on_progress')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'customer_id'}"/>
+                    <filter name="group_order" string="Kontrak/PO" context="{'group_by': 'order_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- JOB ORDER ACTION -->
+    <record id="action_alfa_job_order" model="ir.actions.act_window">
+        <field name="name">Job Order</field>
+        <field name="res_model">alfa.job.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_alfa_job_order_search"/>
+    </record>
+
+</odoo>

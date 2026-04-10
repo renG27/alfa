@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== ROOT MENU ==================== -->
+    <menuitem id="menu_alfa_logistic_root"
+              name="Alfa Logistic"
+              sequence="10"
+              web_icon="alfa_logistic,static/description/icon.png"/>
+
+    <!-- ==================== MENU: MASTER DATA ==================== -->
+    <menuitem id="menu_alfa_master"
+              name="Master Data"
+              parent="menu_alfa_logistic_root"
+              sequence="10"
+              groups="alfa_logistic.group_manager"/>
+
+    <menuitem id="menu_alfa_customer"
+              name="Customer"
+              parent="menu_alfa_master"
+              action="action_alfa_customer"
+              sequence="10"/>
+
+    <menuitem id="menu_alfa_investor"
+              name="Investor"
+              parent="menu_alfa_master"
+              action="action_alfa_investor"
+              sequence="20"/>
+
+    <menuitem id="menu_alfa_ref"
+              name="Referensi"
+              parent="menu_alfa_master"
+              sequence="30"/>
+
+    <menuitem id="menu_alfa_ref_trucking"
+              name="Jenis Trucking"
+              parent="menu_alfa_ref"
+              action="action_alfa_ref_trucking"
+              sequence="10"/>
+
+    <menuitem id="menu_alfa_ref_biaya"
+              name="Jenis Biaya"
+              parent="menu_alfa_ref"
+              action="action_alfa_ref_biaya"
+              sequence="20"/>
+
+    <menuitem id="menu_alfa_ref_lokasi"
+              name="Lokasi"
+              parent="menu_alfa_ref"
+              action="action_alfa_ref_lokasi"
+              sequence="30"/>
+
+    <!-- ==================== MENU: MARKETING ==================== -->
+    <menuitem id="menu_alfa_marketing"
+              name="Marketing"
+              parent="menu_alfa_logistic_root"
+              sequence="20"
+              groups="alfa_logistic.group_manager,alfa_logistic.group_marketing"/>
+
+    <menuitem id="menu_alfa_biaya_modal"
+              name="Biaya Modal"
+              parent="menu_alfa_marketing"
+              action="action_alfa_biaya_modal"
+              sequence="10"/>
+
+    <menuitem id="menu_alfa_kontrak"
+              name="Kontrak"
+              parent="menu_alfa_marketing"
+              action="action_alfa_order_kontrak"
+              sequence="20"/>
+
+    <menuitem id="menu_alfa_po"
+              name="Purchase Order"
+              parent="menu_alfa_marketing"
+              action="action_alfa_order_po"
+              sequence="30"/>
+
+    <menuitem id="menu_alfa_job_order"
+              name="Job Order"
+              parent="menu_alfa_marketing"
+              action="action_alfa_job_order"
+              sequence="40"/>
+
+    <!-- ==================== MENU: FINANCE ==================== -->
+    <menuitem id="menu_alfa_finance"
+              name="Finance"
+              parent="menu_alfa_logistic_root"
+              sequence="30"
+              groups="alfa_logistic.group_manager,alfa_logistic.group_finance"/>
+
+    <menuitem id="menu_alfa_investor_funding"
+              name="Investor Funding"
+              parent="menu_alfa_finance"
+              action="action_alfa_investor_funding"
+              sequence="10"/>
+
+    <menuitem id="menu_alfa_invoice"
+              name="Invoice"
+              parent="menu_alfa_finance"
+              action="action_alfa_invoice"
+              sequence="20"/>
+
+    <menuitem id="menu_alfa_buku_piutang"
+              name="Buku Piutang"
+              parent="menu_alfa_finance"
+              action="action_alfa_buku_piutang"
+              sequence="30"/>
+
+    <menuitem id="menu_alfa_payment"
+              name="Pembayaran"
+              parent="menu_alfa_finance"
+              action="action_alfa_payment"
+              sequence="40"/>
+
+    <menuitem id="menu_alfa_voucher_approval"
+              name="Voucher Approval"
+              parent="menu_alfa_finance"
+              action="action_alfa_voucher_approval"
+              sequence="50"/>
+
+    <!-- ==================== MENU: OPERATION ==================== -->
+    <menuitem id="menu_alfa_operation"
+              name="Operation"
+              parent="menu_alfa_logistic_root"
+              sequence="40"
+              groups="alfa_logistic.group_manager,alfa_logistic.group_operation"/>
+
+    <menuitem id="menu_alfa_surat_jalan"
+              name="Surat Jalan"
+              parent="menu_alfa_operation"
+              action="action_alfa_surat_jalan"
+              sequence="10"/>
+
+    <menuitem id="menu_alfa_voucher_biaya"
+              name="Voucher Biaya"
+              parent="menu_alfa_operation"
+              action="action_alfa_voucher_biaya"
+              sequence="20"/>
+
+    <!-- Job Order juga bisa diakses dari Operation -->
+    <menuitem id="menu_alfa_job_order_op"
+              name="Job Order"
+              parent="menu_alfa_operation"
+              action="action_alfa_job_order"
+              sequence="5"/>
+
+    <!-- ==================== MENU: INVESTOR PORTAL ==================== -->
+    <menuitem id="menu_alfa_investor_portal"
+              name="My Portfolio"
+              parent="menu_alfa_logistic_root"
+              sequence="50"
+              groups="alfa_logistic.group_investor"/>
+
+    <menuitem id="menu_alfa_investor_my_order"
+              name="Order Saya"
+              parent="menu_alfa_investor_portal"
+              action="action_alfa_order_kontrak"
+              sequence="10"/>
+
+    <menuitem id="menu_alfa_investor_my_jo"
+              name="Job Order Saya"
+              parent="menu_alfa_investor_portal"
+              action="action_alfa_job_order"
+              sequence="20"/>
+
+    <menuitem id="menu_alfa_investor_my_sj"
+              name="Surat Jalan"
+              parent="menu_alfa_investor_portal"
+              action="action_alfa_surat_jalan"
+              sequence="30"/>
+
+    <menuitem id="menu_alfa_investor_my_funding"
+              name="Funding Saya"
+              parent="menu_alfa_investor_portal"
+              action="action_alfa_investor_funding"
+              sequence="40"/>
+
+</odoo>

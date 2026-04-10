@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- VOUCHER BIAYA FORM VIEW -->
+    <record id="view_alfa_voucher_biaya_form" model="ir.ui.view">
+        <field name="name">alfa.voucher.biaya.form</field>
+        <field name="model">alfa.voucher.biaya</field>
+        <field name="arch" type="xml">
+            <form string="Voucher Biaya">
+                <header>
+                    <button name="action_submit" string="Submit"
+                            type="object" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_approve" string="Approve"
+                            type="object" class="btn-success"
+                            groups="alfa_logistic.group_manager,alfa_logistic.group_finance"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_pay" string="Mark as Paid"
+                            type="object" class="btn-success"
+                            groups="alfa_logistic.group_manager,alfa_logistic.group_finance"
+                            invisible="state != 'approved'"/>
+                    <button name="action_reject" string="Reject"
+                            type="object" class="btn-danger"
+                            groups="alfa_logistic.group_manager,alfa_logistic.group_finance"
+                            invisible="state not in ['submitted', 'approved']"/>
+                    <button name="action_draft" string="Reset Draft"
+                            type="object"
+                            invisible="state not in ['rejected']"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,approved,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Nomor Voucher"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Referensi">
+                            <field name="job_order_id"/>
+                            <field name="customer_id" readonly="1"/>
+                            <field name="order_id" readonly="1"/>
+                            <field name="jenis_biaya_id"/>
+                        </group>
+                        <group string="Nominal">
+                            <field name="nominal"/>
+                            <field name="nominal_realisasi"/>
+                            <field name="selisih" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Tanggal">
+                            <field name="tgl_pengajuan"/>
+                            <field name="tgl_approve" readonly="1"/>
+                            <field name="approved_by" readonly="1"/>
+                            <field name="tgl_bayar" readonly="1"/>
+                        </group>
+                        <group string="Bukti Bayar">
+                            <field name="bukti_bayar" filename="bukti_bayar_filename"/>
+                            <field name="bukti_bayar_filename" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Keterangan">
+                        <field name="keterangan" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- VOUCHER BIAYA LIST VIEW -->
+    <record id="view_alfa_voucher_biaya_list" model="ir.ui.view">
+        <field name="name">alfa.voucher.biaya.list</field>
+        <field name="model">alfa.voucher.biaya</field>
+        <field name="arch" type="xml">
+            <list string="Voucher Biaya"
+                  decoration-success="state == 'paid'"
+                  decoration-info="state == 'approved'"
+                  decoration-warning="state == 'submitted'"
+                  decoration-danger="state == 'rejected'">
+                <field name="name"/>
+                <field name="job_order_id"/>
+                <field name="customer_id"/>
+                <field name="jenis_biaya_id"/>
+                <field name="nominal"/>
+                <field name="nominal_realisasi"/>
+                <field name="selisih"/>
+                <field name="tgl_pengajuan"/>
+                <field name="approved_by"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'paid'"
+                       decoration-info="state == 'approved'"
+                       decoration-warning="state == 'submitted'"
+                       decoration-danger="state == 'rejected'"
+                       decoration-secondary="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- VOUCHER BIAYA SEARCH VIEW -->
+    <record id="view_alfa_voucher_biaya_search" model="ir.ui.view">
+        <field name="name">alfa.voucher.biaya.search</field>
+        <field name="model">alfa.voucher.biaya</field>
+        <field name="arch" type="xml">
+            <search string="Cari Voucher Biaya">
+                <field name="name"/>
+                <field name="job_order_id"/>
+                <field name="customer_id"/>
+                <field name="jenis_biaya_id"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="submitted" string="Submitted" domain="[('state', '=', 'submitted')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="paid" string="Paid" domain="[('state', '=', 'paid')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_job_order" string="Job Order" context="{'group_by': 'job_order_id'}"/>
+                    <filter name="group_jenis" string="Jenis Biaya" context="{'group_by': 'jenis_biaya_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- VOUCHER BIAYA ACTION -->
+    <record id="action_alfa_voucher_biaya" model="ir.actions.act_window">
+        <field name="name">Voucher Biaya</field>
+        <field name="res_model">alfa.voucher.biaya</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_alfa_voucher_biaya_search"/>
+    </record>
+
+    <!-- VOUCHER APPROVAL ACTION (untuk Finance: semua yang perlu di-approve) -->
+    <record id="action_alfa_voucher_approval" model="ir.actions.act_window">
+        <field name="name">Voucher Perlu Approval</field>
+        <field name="res_model">alfa.voucher.biaya</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', 'in', ['submitted', 'approved'])]</field>
+        <field name="search_view_id" ref="view_alfa_voucher_biaya_search"/>
+    </record>
+
+</odoo>
